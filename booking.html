@@ -1,18 +1,61 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-
-    <title>Orbid-booking</title>
+  
+    <title>Orbit - Booking</title>
     <link rel="stylesheet" href="stylesheet1.css" />
+    <style>
+      form {
+        width: 70%;
+        margin: 0 auto;
+      }
+      fieldset {
+        border: 3px solid rgb(74, 76, 226); ;
+        padding: 20px;
+        border-radius: 10px;
+      }
+      legend {
+        text-align: center;
+        color: rgb(255, 255, 255);
+        font-weight: bold;
+      }
+      input , select {
+        width: 50%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: rgba(255, 255, 255, 0.8);
+      }
+      #calc, #reset ,#submit {
+    width: 120px;
+    padding: 10px;
+    background-color: #0b1e3a;
+    color: white;
+    border: 1px solid #74C7FF;
+    border-radius: 5px;
+    
+}
+#calc:hover, #reset:hover, #submit:hover {
+    background-color: #70B8FF;
+    color: #0b1e3a;
+}
+textarea {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+
+
+    </style>
 </head>
 <body>
     <header>
-        <h1>
-            ORBIT
-        </h1>
+        <h1>ORBIT</h1>
         <nav>
-
             <a href="index.html">Home</a>
             <a href="destinations.html">Destinations</a>
             <a href="packages.html">Packages</a>
@@ -21,19 +64,63 @@
             <a href="contact.html">Contact</a>
             <a href="faq.html">FAQ</a>
             <a href="booking.html">Book Now</a>
-
         </nav>
-
     </header>
-    <main> 
-        <h1 style="color:white;text-align: center;font-size: 100px;">
-         It will be done in phase 2</h1>
-        </main>
+
+    <main>
+        <form>
+            <fieldset>
+                <legend >Booking Info</legend>
+
+                Full Name:<br />
+                <input type="text" name="name" id="name" placeholder="Hassan krmasha..." />
+                <br />
+
+                Email:<br />
+                <input type="email" name="email" id="email" placeholder="example@gmail.com" />
+                <br />
+
+                Phone Number:<br />
+                <input type="tel" name="phoneNumber" id="phone" placeholder="0791234567" />
+                <br />
+
+                Travel Date:<br />
+                <input type="date" name="BookingDate" id="date" />
+                <br />
+
+                Pick Your Package:<br />
+                <select name="package" id="package">
+                    <option value="">Select a package</option>
+                    <option value="Earth">Earth</option>
+                    <option value="Moon">Moon</option>
+                    <option value="Mars">Mars</option>
+                </select>
+                <br />
+
+                Number of Passengers:<br />
+                <input type="number" name="passengers" id="passengers" />
+                <br /><br />
+
+                <input type="button" value="Calculate" id="calc" onclick="cal()" />
+                <br /><br />
+
+                Booking Summary:<br />
+                <textarea id="summary" rows="10" cols="40" readonly></textarea>
+                <br />
+
+                <p id="error" style="color: red;"></p>
+
+                <input type="submit" id="submit" />
+<input type="reset" id="reset"
+       onclick="document.getElementById('error').innerHTML='';" />           
+       </fieldset>
+        </form>
+    </main>
 
     <footer>
         <p>&copy; 2026 ORBIS Space Tourism. All rights reserved.</p>
-
-
     </footer>
+
+    <script src="Booking.js"></script>
 </body>
 </html>
